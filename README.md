@@ -17,9 +17,9 @@ You type a script, pick a voice for each paragraph and download the audio. It ha
 
 ![The website and the iPhone app talk to one server, and the server gives jobs to GPU workers](pictures/how-it-fits-together.png)
 
-The server keeps the accounts, scripts, credits and finished audio, but it has no GPU. The speech is made on separate machines I call workers. A worker asks the server for a job, makes the audio and sends it back. Because the worker always starts the connection, it can be a normal PC behind a home router with no open ports.
+The server keeps the accounts, scripts, credits and finished audio, but it has no GPU. The speech is made on separate GPU machines, the workers. A worker asks the server for a job, makes the audio and sends it back. Because the worker always starts the connection, it can be a normal PC behind a home router with no open ports.
 
-Each character costs one credit. Every change to a balance is a new row in the database that is never edited, so I can always trace where credits went.
+Each character costs one credit. Every change to a balance is a new row in the database that is never edited, which keeps a full history.
 
 | Part | Made with |
 | --- | --- |
@@ -34,7 +34,7 @@ Each character costs one credit. Every change to a balance is a new row in the d
 | A worker can lose power or internet in the middle of a job | It only borrows the job for a short time and has to keep renewing it. If it stops, the job goes to another worker, and a late second copy is refused |
 | Two parts of the server locked the same rows in a different order and got stuck waiting for each other | Both now lock them in the same order |
 | A failed job could charge someone for nothing | Credits are held when the job starts and given back once if it fails or is cancelled |
-| Very short texts often came out wrong. In my test, single words failed 7 times out of 48 | I raised the shortest length the model is allowed to make. After that it was 1 out of 48 |
+| Very short texts came out wrong. Single words failed 7 times out of 48 | Raised the shortest length the model is allowed to make. Failures dropped to 1 out of 48 |
 
 ## Further improvements
 
@@ -45,4 +45,4 @@ Each character costs one credit. Every change to a balance is a new row in the d
 
 The speech model is [VoxCPM2](https://github.com/OpenBMB/VoxCPM) by OpenBMB, under the Apache 2.0 licence. LynxTTS is the product I built around it. A friend helps with marketing and videos.
 
-The code is private because it runs the live service.
+The code is private.
