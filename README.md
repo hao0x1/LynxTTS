@@ -15,7 +15,7 @@ You type a script, pick a voice for each paragraph and download the audio. It ha
 
 ## How it works
 
-![The website and the phone app talk to one server, and the server gives jobs to GPU workers](pictures/how-it-fits-together.png)
+![The website and the phone app talk to one server. GPU workers ask it for jobs and send the audio back](pictures/how-it-fits-together.png)
 
 The server keeps the accounts, scripts, credits and finished audio, but it has no GPU. The speech is made on separate GPU machines, the workers. A worker asks the server for a job, makes the audio and sends it back. Because the worker always starts the connection, it can be a normal PC behind a home router with no open ports.
 
@@ -34,7 +34,7 @@ Each character costs one credit. Every change to a balance is a new row in the d
 | --- | --- |
 | A worker can lose power or internet in the middle of a job | It only borrows the job for a short time and has to keep renewing it. If it stops, the job goes to another worker, and a late second copy is refused |
 | Two parts of the server locked the same rows in a different order and got stuck waiting for each other | Both now lock them in the same order |
-| A failed job could charge someone for nothing | Credits are held when the job starts and given back once if it fails or is cancelled |
+| A failed job could charge someone for nothing | Credits are held when the job is created and given back once if it fails or is cancelled |
 | Very short texts came out wrong. Single words failed 7 times out of 48 | Raised the shortest length the model is allowed to make. Failures dropped to 1 out of 48 |
 
 ## Further improvements
